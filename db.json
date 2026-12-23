@@ -342,18 +342,6 @@
       "updatedAt": "2026-12-18T07:15:34.098Z"
     },
     {
-      "id": 26,
-      "title": "Excel fayllarni ochganda qotib qolyapti",
-      "description": "Hajmi katta boʻlmagan fayllarda ham Excel «Javob bermayapti» holatiga tushadi. Kompyuterni qayta yoqish ham yordam bermadi.",
-      "status": "new",
-      "priority": "high",
-      "category": "Dasturiy taʼminot",
-      "requesterId": 5,
-      "assigneeId": null,
-      "createdAt": "2026-12-17T13:41:10.316Z",
-      "updatedAt": "2026-12-18T05:54:18.536Z"
-    },
-    {
       "id": 27,
       "title": "Omborxonada Wi-Fi signali juda past",
       "description": "Omborxonaning orqa qismida planshetlar tarmoqqa ulanmaydi. Qoʻshimcha kirish nuqtasi kerak boʻlishi mumkin.",
@@ -364,114 +352,6 @@
       "assigneeId": null,
       "createdAt": "2026-11-06T07:27:00Z",
       "updatedAt": "2026-11-06T07:27:00Z"
-    },
-    {
-      "title": "Sasha",
-      "description": "s",
-      "status": "closed",
-      "priority": "urgent",
-      "category": "Printer",
-      "requesterId": null,
-      "assigneeId": null,
-      "createdAt": "2026-12-15T10:39:01.064Z",
-      "updatedAt": "2026-12-15T10:39:01.064Z",
-      "id": 29
-    },
-    {
-      "title": "12.12.12",
-      "description": "",
-      "status": "new",
-      "priority": "low",
-      "category": "Printer",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-09T19:00:00.000Z",
-      "updatedAt": "2026-12-17T13:55:10.618Z",
-      "id": 30
-    },
-    {
-      "title": "ythh145",
-      "description": "",
-      "status": "new",
-      "priority": "low",
-      "category": "Boshqa",
-      "requesterId": 5,
-      "assigneeId": 2,
-      "createdAt": "2026-12-11T19:00:00.000Z",
-      "updatedAt": "2026-12-18T04:33:05.319Z",
-      "id": 31
-    },
-    {
-      "title": "qwe45",
-      "description": "",
-      "status": "new",
-      "priority": "low",
-      "category": "Boshqa",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-12T19:00:00.000Z",
-      "updatedAt": "2026-12-18T04:34:18.639Z",
-      "id": 32
-    },
-    {
-      "title": "789456",
-      "description": "",
-      "status": "new",
-      "priority": "low",
-      "category": "Boshqa",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-10T19:00:00.000Z",
-      "updatedAt": "2026-12-18T05:40:32.875Z",
-      "id": 33
-    },
-    {
-      "title": "SARDO",
-      "description": "",
-      "status": "new",
-      "priority": "high",
-      "category": "Kompyuter",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-21T19:00:00.000Z",
-      "updatedAt": "2026-12-23T05:08:55.842Z",
-      "id": 35
-    },
-    {
-      "title": "yddASD",
-      "description": "",
-      "status": "new",
-      "priority": "high",
-      "category": "Kompyuter",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-21T19:00:00.000Z",
-      "updatedAt": "2026-12-23T05:11:18.988Z",
-      "id": 36
-    },
-    {
-      "title": "вапвапвв255s",
-      "description": "",
-      "status": "new",
-      "priority": "high",
-      "category": "Printer",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-23T19:00:00.000Z",
-      "updatedAt": "2026-12-23T06:02:22.012Z",
-      "id": 37
-    },
-    {
-      "title": "Printer ",
-      "description": "",
-      "status": "new",
-      "priority": "low",
-      "category": "Printer",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-21T19:00:00.000Z",
-      "updatedAt": "2026-12-23T05:30:51.813Z",
-      "id": 38
     }
   ],
   "comments": [

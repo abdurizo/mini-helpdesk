@@ -17,15 +17,16 @@ import { TooltipModule } from 'primeng/tooltip';
 import { UserNamePipe } from '../../../shared/pipe/user-name-pipe';
 import { Notification } from '../../../core/notification/notification';
 import { ToastModule } from 'primeng/toast'
+import { ButtonModule } from 'primeng/button';
 
 interface TicketDetailComment extends Comment {
   authorName?: string;
 }
 
 @Component({
-  imports: [StatusBadge, PriorityBadge, ProgressSpinnerModule, InputTextModule, TooltipModule, DatePipe, TimeAgoPipe, RouterLink, ReactiveFormsModule, NgStyle, UserNamePipe, ToastModule],
+  imports: [StatusBadge, PriorityBadge, ProgressSpinnerModule, InputTextModule, TooltipModule, DatePipe, TimeAgoPipe, RouterLink, ReactiveFormsModule, NgStyle, UserNamePipe, ToastModule, ButtonModule,],
   selector: 'app-ticket-detail',
-  
+
   styleUrl: './ticket-detail.scss',
   templateUrl: './ticket-detail.html',
 })
@@ -140,5 +141,16 @@ export class TicketDetail {
   protected assigneeName(assigneeId: number): string {
     console.log(1)
     return this.users().find((user) => user.id === assigneeId)?.name ?? '';
+  }
+  delete() {
+    this.ticketsService.delete(this.ticketId).subscribe({
+      next: () => {
+        this.notification.success("Murojaat oʻchirildi")
+        this.router.navigate(['/tickets'])
+      },
+      error: () => {
+        this.notification.error("Xatolik")
+      }
+    })
   }
 }
