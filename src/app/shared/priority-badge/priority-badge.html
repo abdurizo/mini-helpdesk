@@ -1,1 +1,1 @@
-<span class="badge" [attr.data-tone]="config().tone">{{ config().label }}</span>
+<span class="badge" [attr.data-tone]="config()?.tone ??'none'">{{ config()?.label }}</span>

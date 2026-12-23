@@ -1,12 +1,25 @@
+.page {
+  // height: 800px;
+  // overflow: scroll;
+
+  // border: 1px solid #000;
+}
+
 .page-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-bottom: 24px;
 
   h1 {
     font-size: 24px;
     font-weight: 600;
+  }
+
+  .appeal {
+    display: flex;
+    align-items: baseline;
   }
 }
 
@@ -98,4 +111,8 @@ p-table {
     margin-bottom: 8px;
     font-size: 32px;
   }
+}
+
+.pencil {
+  cursor: pointer;
 }

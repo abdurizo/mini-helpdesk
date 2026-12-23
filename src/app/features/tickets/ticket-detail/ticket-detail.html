@@ -1,0 +1,118 @@
+ 
+@if (loading()) {
+<div class="spiner_wrap">
+    <p-progress-spinner strokeWidth="18" fill="transparent" animationDuration=".5s"
+        [style]="{ width: '50px', height: '50px' }" />
+</div>
+}@else if(ticket(); as item ){
+<section class="">
+    <a routerLink="/tickets" class="back"><i class="pi pi-arrow-left"></i> MUROJAAT ro'yxati</a>
+    <div class="ticket_header">
+        <div class="">
+            <div class="ticket_status">
+                <app-status-badge [status]="item.status" class="" />
+                <app-priority-badge [priority]="item.priority" class="priority" />
+            </div>
+            <h1 class="ticket_title">{{item.title}}</h1>
+        </div>
+
+        <div class="">
+            <button class="edit_button"  pButton severity="info">
+                <i class="pi pi-pencil"></i>
+                Tahrirlash
+            </button>
+            <button class="" pButton severity="danger" (click)="delete()">
+                <i class="pi pi-trash"></i>
+                O'chirish
+            </button>
+        </div>
+    </div>
+    <div class="ticked_body">
+        <div class="block_one">
+            <div class="description">
+                <h2 class="description_title">Tavsif</h2>
+                <p class="">{{item.description}}</p>
+            </div>
+            <div class="comments">
+                <div class="comments_header">
+                    <h2 class="comments_title">Izohlar</h2>
+                </div>
+                <div class="comments_body">
+
+                    @for (item of ticketComments(); track item.id) {
+                    <div class="comments_card">
+                        <div class="comments_card_header">
+                            <h3>{{assigneeName(item.authorId)}}</h3>
+                            <p [style.margin]="0" pTooltip="{{item.createdAt | date:'dd.MM.yyyy'}}"
+                                tooltipPosition="top">
+                                {{ item.createdAt | timeAgo }}
+                            </p>
+
+                        </div>
+                        <p [style.margin]="0">{{item.text}} </p>
+                    </div>
+                    }
+
+                    <div class="creat_comment">
+                        <h2 class="creat_comment_tile">Yangi izoh</h2>
+                        <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+                            <select formControlName="name" class="input">
+                                @for (user of users(); track user.id) {
+                                <option [value]="user.id">
+                                    {{user.name}}
+                                </option>
+                                }
+                            </select>
+                            @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+                            <small>Majburiy</small>
+                            }
+                            <input type="datetime-local" formControlName="date" class="input">
+                            @if (form.controls.date.touched && form.controls.date.hasError('required')) {
+                            <small>Majburiy</small>
+                            }
+                            <textarea rows="5px" formControlName="text" class="input"></textarea>
+                            <button type="submit" class="button">
+                                <i class="pi pi-send"></i>
+                                Yuborish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="">
+            <div class="ticket-wrap">
+                <h2 class="">Ma'lumotlar</h2>
+                <div class="ticket_card">
+                    <p class="">Holat</p>
+                    <p class=""><app-status-badge [status]="item.status" /></p>
+                </div>
+                <div class="ticket_card">
+                    <p>Ustuvorlik</p>
+                    <p>
+                        <app-priority-badge [priority]="item.priority" />
+                    </p>
+                </div>
+                <div class="ticket_card">
+                    <p>Kategoriya</p>
+                    <p>{{ item.category }}</p>
+                </div>
+                <div class="ticket_card">
+                    <p>Mas’ul</p>
+                   {{ item.assigneeId | userName : users()}}
+                </div>
+                <div class="ticket_card">
+                    <p>Yaratilgan</p>
+                    <p>{{item.createdAt | date:'dd.MM.yyyy'}}</p>
+                </div>
+                <div class="ticket_card">
+                    <p>Yangilangan</p>
+                    <p>{{item.updatedAt | date:'dd.MM.yyyy'}}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+}

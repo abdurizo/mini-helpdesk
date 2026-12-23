@@ -1,0 +1,106 @@
+<p-confirmdialog />
+
+<p-dialog [(visible)]="visible" [modal]="true" [closable]="false" [closeOnEscape]="false" [dismissableMask]="false"
+    header="Forma" [style]="{ width: '28rem' }">
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+        <!-- Title -->
+        <div class="wrap_input">
+
+            <input type="text" formControlName="title" placeholder="Sarlavha" pInputText class="input">
+
+            @if (form.controls.title.hasError('required') && form.controls.title.touched) {
+            <p class="red">Sarlavha Majburiy</p>
+            }
+
+            @if (form.controls.title.hasError('trimmedMinLength') && form.controls.title.touched) {
+            <p class="red">Sarlavha da kamida 5 simvol</p>
+            }
+
+        </div>
+
+        <!-- Description -->
+        <div class="wrap_input">
+
+            <textarea rows="5" cols="30" pTextarea placeholder="Izox" class="input"
+                formControlName="description"></textarea>
+
+            @if (form.hasError('urgentDescription') && form.controls.description.touched) {
+            <p class="red">Majburiy va kamida 20 belgi</p>
+            }
+
+        </div>
+
+        <!-- Status -->
+        <div class="wrap_input">
+            <p-select [options]="status" optionLabel="label" optionValue="value" placeholder="Holat" appendTo="body"
+                class="input" formControlName="status" />
+        </div>
+
+        <!-- Priority -->
+        <div class="wrap_input">
+
+            <p-select [options]="priority" optionLabel="label" optionValue="value" placeholder="Ustuvorlik"
+                appendTo="body" class="input" formControlName="priority" />
+
+            @if (form.controls.priority.hasError('required') && form.controls.priority.touched) {
+            <p class="red">Ustuvorlik Majburiy</p>
+            }
+
+        </div>
+        <!-- Category -->
+        <div class="wrap_input">
+            <p-select [options]="categories()" optionLabel="name" optionValue="name" placeholder="Kategoriya"
+                appendTo="body" class="input" formControlName="category" />
+
+            @if (form.controls.category.hasError('required') && form.controls.category.touched) {
+            <p class="red">Kategoriya Majburiy</p>
+            }
+
+        </div>
+        <!-- Technician -->
+        <div class="wrap_input">
+
+            <p-select [options]="technician()" optionLabel="name" optionValue="id" placeholder="Masʼul" appendTo="body"
+                class="input" formControlName="assigneeId" />
+
+        </div>
+
+        <!-- Requester -->
+        <div class="wrap_input">
+
+            <p-select [options]="requester()" optionLabel="name" optionValue="id" placeholder="So'rovchi"
+                appendTo="body" class="input" formControlName="requesterId" />
+
+        </div>
+
+        <!-- Created date -->
+        <div class="wrap_input">
+
+            <p-datepicker appendTo="body" dateFormat="dd/mm/yy" placeholder="Yaratilgan" class="input"
+                formControlName="createdAt" />
+
+        </div>
+
+        <!-- Updated date -->
+        <div class="wrap_input">
+
+            <p-datepicker appendTo="body" dateFormat="dd/mm/yy" placeholder="Yangilangan" class="input"
+                formControlName="updatedAt" />
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="button_group">
+            <button type="button" pButton severity="secondary" [disabled]="isSubmitting()" (click)="onClose()">
+                Yopish
+            </button>
+            <button type="submit" pButton [disabled]="isSubmitting() || form.invalid">
+                {{ ticket() ? 'Saqlash' : 'Yaratish' }}
+            </button>
+        </div>
+
+    </form>
+
+</p-dialog>

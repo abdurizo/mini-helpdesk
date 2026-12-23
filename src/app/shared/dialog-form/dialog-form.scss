@@ -1,0 +1,19 @@
+.form {
+    width: 100%;
+
+    .wrap_input {
+        margin-bottom: 10px;
+    }
+
+    .input {
+        width: 100%;
+    }
+
+    .red {
+        color: rgba(224, 32, 32, 0.863);
+    }
+    .button_group {
+        display: grid;
+        gap: 20px;
+    }
+}

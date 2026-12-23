@@ -1,25 +1,29 @@
 <section class="page">
   <header class="page-header">
-    <h1>Murojaatlar</h1>
-    @if (!loading()) {
+    <div class="appeal">
+      <h1>Murojaatlar</h1>
+      @if (!loading()) {
       <span class="count">{{ tickets().length }} ta</span>
-    }
+      }
+    </div>
+    <div class="">
+      <button class="" pButton (click)="visible.set(true)">Yangi murojaat</button>
+      @if (visible()) {
+        <app-dialog-form  [visible]="visible()" (visibleChange)="onCloseDialog()"
+        (ticketCreated)="onTicketCreated($event)" [ticket]="ticket()" (upData)="onUpData($event)"></app-dialog-form>
+      }
+    </div>
   </header>
 
   <div class="card">
     <div class="progress">
       @if (loading()) {
-        <p-progressbar mode="indeterminate" />
+      <p-progressbar mode="indeterminate" />
       }
     </div>
 
-    <p-table
-      [value]="tickets()"
-      [tableStyle]="{ 'min-width': '960px' }"
-      dataKey="id"
-      [rowHover]="true"
-      [scrollable]="true"
-    >
+    <p-table [value]="tickets()" [tableStyle]="{ 'min-width': '960px' }" dataKey="id" [rowHover]="true"
+      [scrollable]="true">
       <ng-template #header>
         <tr>
           <th class="id-cell">#</th>
@@ -36,8 +40,8 @@
 
       <ng-template #body let-ticket>
         <tr>
-          <td class="id-cell">{{ ticket.id }}</td>
-          <td class="title-cell">
+          <td class="id-cell">{{ ticket.id}}</td>
+          <td class="title-cell" [routerLink]="['/tickets', ticket.id]">
             <span class="title" [pTooltip]="ticket.title" tooltipPosition="top">
               {{ ticket.title }}
             </span>
@@ -46,46 +50,37 @@
           <td><app-priority-badge [priority]="ticket.priority" /></td>
           <td>{{ ticket.category }}</td>
           <td>
-            @if (ticket.assigneeId === null) {
-              <span class="unassigned">Biriktirilmagan</span>
-            } @else {
-              {{ assigneeName(ticket.assigneeId) }}
-            }
+            {{ticket.assigneeId | userName: users()}}
           </td>
-          <td class="date-cell">{{ formatCreatedAt(ticket) }}</td>
-          <td class="date-cell">{{ formatUpdatedAt(ticket) }}</td>
+          <td class="date-cell" pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" tooltipPosition="top">{{
+            ticket.createdAt | timeAgo}}
+          </td>
+          <td class="date-cell" pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" tooltipPosition="top">
+            {{ticket.updatedAt | timeAgo}}
+          </td>
           <td class="actions-cell">
-            <p-button
-              icon="pi pi-trash"
-              severity="danger"
-              size="small"
-              [text]="true"
-              [rounded]="true"
-              ariaLabel="Oʻchirish"
-              (onClick)="confirmDelete(ticket)"
-            />
+            <p-button icon="pi pi-trash" severity="danger" size="small" [text]="true" [rounded]="true"
+              ariaLabel="Oʻchirish" (onClick)="confirmDelete(ticket)" />
+          </td>
+          <td class="actions-cell">
+            <svg data-p-icon="pencil" class="pencil" (click)="editTicket(ticket)"></svg>
           </td>
         </tr>
       </ng-template>
 
       <ng-template #emptymessage>
         @if (!loading()) {
-          <tr>
-            <td class="empty" colspan="9">
-              <i class="pi pi-inbox" aria-hidden="true"></i>
-              <span>Hozircha murojaatlar yoʻq</span>
-            </td>
-          </tr>
+        <tr>
+          <td class="empty" colspan="9">
+            <i class="pi pi-inbox" aria-hidden="true"></i>
+            <span>Hozircha murojaatlar yoʻq</span>
+          </td>
+        </tr>
         }
       </ng-template>
     </p-table>
   </div>
 
-  <app-confirm-dialog
-    header="Murojaatni oʻchirish"
-    [message]="deleteMessage()"
-    confirmLabel="Oʻchirish"
-    [(visible)]="deleteDialogVisible"
-    (confirmed)="deleteTicket()"
-  />
+  <app-confirm-dialog header="Murojaatni oʻchirish" [message]="deleteMessage()" confirmLabel="Oʻchirish"
+    [(visible)]="deleteDialogVisible" (confirmed)="deleteTicket()" />
 </section>
