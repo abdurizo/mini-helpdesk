@@ -174,18 +174,6 @@
       "updatedAt": "2026-10-15T06:37:00Z"
     },
     {
-      "id": 11,
-      "title": "Kompyuter juda sekin ishlayapti",
-      "description": "Yoqilishiga 10 daqiqa ketadi, brauzer va Excel tez-tez qotib qoladi.",
-      "status": "in_progress",
-      "priority": "medium",
-      "category": "Kompyuter",
-      "requesterId": 4,
-      "assigneeId": 3,
-      "createdAt": "2026-12-17T13:41:18.786Z",
-      "updatedAt": "2026-12-18T07:10:23.246Z"
-    },
-    {
       "id": 12,
       "title": "Elektron hujjat aylanishi tizimida parol muddati tugadi",
       "description": "Tizim parolni almashtirishni soʻrayapti, lekin yangi parolni qabul qilmayapti. Bugun imzolanishi kerak boʻlgan hujjatlar bor.",
@@ -436,6 +424,54 @@
       "createdAt": "2026-12-10T19:00:00.000Z",
       "updatedAt": "2026-12-18T05:40:32.875Z",
       "id": 33
+    },
+    {
+      "title": "SARDO",
+      "description": "",
+      "status": "new",
+      "priority": "high",
+      "category": "Kompyuter",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-21T19:00:00.000Z",
+      "updatedAt": "2026-12-23T05:08:55.842Z",
+      "id": 35
+    },
+    {
+      "title": "yddASD",
+      "description": "",
+      "status": "new",
+      "priority": "high",
+      "category": "Kompyuter",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-21T19:00:00.000Z",
+      "updatedAt": "2026-12-23T05:11:18.988Z",
+      "id": 36
+    },
+    {
+      "title": "вапвапвв255s",
+      "description": "",
+      "status": "new",
+      "priority": "high",
+      "category": "Printer",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-23T19:00:00.000Z",
+      "updatedAt": "2026-12-23T06:02:22.012Z",
+      "id": 37
+    },
+    {
+      "title": "Printer ",
+      "description": "",
+      "status": "new",
+      "priority": "low",
+      "category": "Printer",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-21T19:00:00.000Z",
+      "updatedAt": "2026-12-23T05:30:51.813Z",
+      "id": 38
     }
   ],
   "comments": [
@@ -473,20 +509,6 @@
       "authorId": 2,
       "text": "Quvvat bloki nosoz ekan, yangisiga almashtirdik.",
       "createdAt": "2026-10-11T13:48:00Z"
-    },
-    {
-      "id": 6,
-      "ticketId": 11,
-      "authorId": 3,
-      "text": "Diskda joy qolmagan, keraksiz fayllarni tozalayapman.",
-      "createdAt": "2026-10-16T08:10:00Z"
-    },
-    {
-      "id": 7,
-      "ticketId": 11,
-      "authorId": 4,
-      "text": "Rahmat, biroz tezlashdi, lekin brauzer hali ham qotib qolyapti.",
-      "createdAt": "2026-10-17T09:10:00Z"
     },
     {
       "id": 8,
@@ -536,6 +558,13 @@
       "text": "оол",
       "createdAt": "2026-11-12T20:43",
       "id": 21
+    },
+    {
+      "ticketId": 24,
+      "authorId": 1,
+      "text": "dfgddffffvv",
+      "createdAt": "2026-12-27T12:50",
+      "id": 22
     }
   ]
 }

@@ -234,3 +234,9 @@ this.ticketsService
 
 ### Loyihada
 - UpDate kilganda forma ma'lumotlar blan toldilgan holda yaratilvoti va saklanvoti
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### 2026-12-23
+
+### Loyihada
+- ConfirmDialog ulandi. Saqlanmagan o'zgarish bilan dialog yopilmoqchi bo'lsa, tasdiq so'raladi. 
